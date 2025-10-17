@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    function doTask(data, cb) {
+      // TODO: callback(err, result) setelah 100ms
+      setTimeout(() => {
+       
+        if (typeof data !== 'string') {
+
+          return cb(new Error('not string'));
+        }
+
+        cb(null, data.toUpperCase());
+      }, 100);
+    }
+
+    doTask("halo", (err, result) => {
+      if (err) {
+        console.error("Error:", err.message);
+      } else {
+        console.log("Hasil:", result);
+      }
+    });
+
+    doTask(123, (err, result) => {
+      if (err) {
+        console.error("Error:", err.message); 
+      } else {
+        console.log("Hasil:", result);
+      }
+    });
+  </script>
+</body>
+</html>
